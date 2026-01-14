@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Untuk Meisya 🤍</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Comic Sans MS', cursive;
+    background: linear-gradient(#ffe6f0,#fff);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.container {
+    width: 90%;
+    max-width: 400px;
+    text-align: center;
+}
+
+.slide {
+    display: none;
+}
+
+.slide.active {
+    display: block;
+}
+
+h1 { font-size: 26px; color: #ff4d88; margin: 10px 0; }
+h2 { font-size: 22px; color: #ff4d88; margin: 8px 0; }
+p { font-size: 16px; line-height: 1.6; margin: 10px 5px; text-align: justify; }
+
+img { width: 200px; border-radius: 18px; margin: 15px 0; }
+
+button {
+    background: #ff4d88;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 25px;
+    font-size: 16px;
+    cursor: pointer;
+    margin: 10px 5px;
+}
+button:hover { background: #ff1a66; }
+</style>
+</head>
+
+<body>
+
+<!-- AUDIO -->
+<audio id="bgMusic" loop>
+    <source src="Nadhif Basalamah - kota ini tak sama tanpamu (Official Lyric Video).mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+
+    <!-- Slide 1 -->
+    <div class="slide active">
+        <h1>Hai, Meisya 🤍</h1>
+        <h2>Untuk Indriani Tania Putri</h2>
+        <img src="https://media.tenor.com/q6l5d0nKxD8AAAAC/anime-blush.gif">
+        <p>
+            Aku tau kamu lagi ngambek…  
+            Hatiku tetap milikmu.  
+            Senyummu adalah cahaya di hidupku 🌹  
+            Tanpamu, segalanya terasa hampa 💕
+        </p>
+        <button onclick="startMusic()">Putar Musik ❤️</button>
+    </div>
+
+    <!-- Slide 2 -->
+    <div class="slide">
+        <h2>Aku Minta Maaf 😔</h2>
+        <img src="https://media.tenor.com/1JHRz5p0D3kAAAAC/anime-sorry.gif">
+        <p>
+            Maafkan aku jika pernah membuatmu kecewa.  
+            Aku tidak pernah berniat menyakitimu.  
+            Aku ingin menjadi alasan senyummu setiap hari 💗
+        </p>
+    </div>
+
+    <!-- Slide 3 -->
+    <div class="slide">
+        <h2>Kamu Sangat Berarti ❤️</h2>
+        <img src="https://media.tenor.com/Jb3r3yJv0h0AAAAC/anime-cute.gif">
+        <p>
+            Kamu berharga bagiku bukan hanya karena cantikmu,  
+            tapi juga karena hatimu yang lembut.  
+            Bahkan diammu pun aku rasakan cintanya 🫂
+        </p>
+    </div>
+
+    <!-- Slide 4 -->
+    <div class="slide">
+        <h2>Rindu Setiap Saat 💞</h2>
+        <img src="https://media.tenor.com/tkEoR8m9S2cAAAAC/anime-hug.gif">
+        <p>
+            Setiap detik tanpamu terasa panjang.  
+            Aku ingin memelukmu saat sedih  
+            dan berbagi tawa saat bahagia 💖
+        </p>
+    </div>
+
+    <!-- Slide 5 -->
+    <div class="slide">
+        <h2>Janji Aku Selalu Ada 💕</h2>
+        <img src="https://media.tenor.com/fHyy5wWuqP8AAAAC/anime-love.gif">
+        <p>
+            Aku berjanji selalu ada di sisimu.  
+            Dalam susah maupun senang,  
+            aku ingin jadi tempatmu merasa aman 🌸
+        </p>
+    </div>
+
+    <!-- Slide 6 -->
+    <div class="slide">
+        <h2>Setiap Momen Berharga ✨</h2>
+        <img src="https://media.tenor.com/ndnH3Fx0iK0AAAAC/anime-romantic.gif">
+        <p>
+            Setiap momen bersamamu begitu berharga.  
+            Dari tawa kecilmu sampai tatapan penuh arti,  
+            aku ingin menyimpannya di hati selamanya ❤️
+        </p>
+    </div>
+
+    <!-- Slide 7 -->
+    <div class="slide">
+        <h2>Kamu Adalah Segalanya 💖</h2>
+        <img src="https://media.tenor.com/f7Y8XqgOXv8AAAAC/anime-couple.gif">
+        <p>
+            Kamu adalah alasan aku bangun tiap hari,  
+            alasan aku tersenyum,  
+            dan alasan aku berjuang 🌹
+        </p>
+    </div>
+
+    <!-- Slide 8 -->
+    <div class="slide">
+        <h2>Jangan Lama-lama Ngambek 💗</h2>
+        <img src="https://media.tenor.com/tkEoR8m9S2cAAAAC/anime-hug.gif">
+        <p>
+            Kalau kamu capek, sini aku peluk.  
+            Aku selalu ada untukmu, Meisya.  
+            Aku cinta kamu sepenuh jiwa 💖
+        </p>
+        <button onclick="alert('Terima kasih ya udah maafin aku 💗')">
+            Aku Maafin 🤍
+        </button>
+    </div>
+
+    <!-- Navigasi -->
+    <div>
+        <button onclick="prevSlide()">⬅ Sebelumnya</button>
+        <button onclick="nextSlide()">➡ Berikutnya</button>
+    </div>
+
+</div>
+
+<script>
+const music = document.getElementById("bgMusic");
+music.volume = 0.7;
+
+function startMusic() {
+    music.play();
+}
+
+let current = 0;
+const slides = document.querySelectorAll('.slide');
+
+function showSlide(i) {
+    slides.forEach(s => s.classList.remove('active'));
+    slides[i].classList.add('active');
+}
+
+function nextSlide() {
+    current = (current + 1) % slides.length;
+    showSlide(current);
+}
+
+function prevSlide() {
+    current = (current - 1 + slides.length) % slides.length;
+    showSlide(current);
+}
+</script>
+
+</body>
+</html>
